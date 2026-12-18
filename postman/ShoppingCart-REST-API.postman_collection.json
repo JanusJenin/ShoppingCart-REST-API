@@ -1,0 +1,31 @@
+{
+  "info": {
+    "name": "Shopping Cart REST API",
+    "description": "Requests for product management, cart operations and checkout.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"},
+    {"key": "productId", "value": "1"}
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {"name": "Add Product", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Laptop\",\n  \"price\": 50000\n}", "options": {"raw": {"language": "json"}}}, "url": "{{baseUrl}}/api/products"}},
+        {"name": "Get Products", "request": {"method": "GET", "url": "{{baseUrl}}/api/products"}},
+        {"name": "Update Product", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Gaming Laptop\",\n  \"price\": 60000\n}", "options": {"raw": {"language": "json"}}}, "url": "{{baseUrl}}/api/products/{{productId}}"}}
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        {"name": "Add To Cart", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"productId\": 1,\n  \"quantity\": 2\n}", "options": {"raw": {"language": "json"}}}, "url": "{{baseUrl}}/api/cart/items"}},
+        {"name": "View Cart", "request": {"method": "GET", "url": "{{baseUrl}}/api/cart"}},
+        {"name": "Update Cart Quantity", "request": {"method": "PUT", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"quantity\": 3\n}", "options": {"raw": {"language": "json"}}}, "url": "{{baseUrl}}/api/cart/items/{{productId}}"}},
+        {"name": "Remove Cart Item", "request": {"method": "DELETE", "url": "{{baseUrl}}/api/cart/items/{{productId}}"}},
+        {"name": "Checkout", "request": {"method": "POST", "url": "{{baseUrl}}/api/cart/checkout"}}
+      ]
+    }
+  ]
+}
